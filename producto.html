@@ -34,8 +34,9 @@
   <link rel="stylesheet" href="base.css" media="screen">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=optional&family=Open+Sans:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;family=Ubuntu:wght@400;500;700">
-  <link rel="stylesheet" href="css/styles.css?v=12">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Open+Sans:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;family=Ubuntu:wght@400;500;700" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Open+Sans:wght@400;600;700&amp;family=Roboto:wght@400;500;700&amp;family=Ubuntu:wght@400;500;700"></noscript>
+  <link rel="stylesheet" href="css/styles.css?v=13">
   <!-- Google Tag Manager -->
       <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
       new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -44,7 +45,7 @@
       })(window,document,'script','dataLayer','GTM-ML9QBGKF');</script>
     <!-- End Google Tag Manager -->
   
-  <link rel="stylesheet" href="css/site-fixes.css">
+  <link rel="stylesheet" href="css/site-fixes.css?v=5">
   <link rel="stylesheet" href="css/site-chrome.css?v=3">
   <script src="js/site-fixes.js"></script>
 </head>
@@ -154,7 +155,7 @@
   <a class="sc-wa-float" href="https://wa.me/573213691898?text=Hola%2C%20quisiera%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 23.8 12 11.7 11.7 0 0 0 20.4 3.6z"/></svg></a>
 
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="drawer" id="quoteDrawer" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" hidden>
+  <div class="drawer" id="quoteDrawer" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" hidden>
     <header>
       <h2 id="quoteTitle">Mi cotización</h2>
       <button type="button" class="icon-btn" id="quoteClose" aria-label="Cerrar cotización">
@@ -166,7 +167,7 @@
       <a class="btn btn-wa" id="quoteSend" target="_blank" rel="noopener">Enviar cotización por WhatsApp</a>
       <button type="button" class="btn btn-outline" id="quoteClear">Vaciar</button>
     </footer>
-  </aside>
+  </div>
 
   <script src="jquery.js" defer></script>
   <script src="base.js" defer></script>

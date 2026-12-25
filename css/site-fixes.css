@@ -124,3 +124,9 @@ body:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=
 
 /* Bodega con marcas: mostrar el lado izquierdo (tambor IMG OIL) en el marco cuadrado */
 [data-page="nosotros"] .u-section-4 .u-image-1 { background-position: 0% 50% !important; }
+
+/* Accesibilidad: títulos en orden sin cambiar su aspecto */
+.u-body .hx-5.u-text { font-size: 1.192rem; line-height: 1.2; font-weight: 400; text-transform: uppercase; }
+.u-body .hx-5.u-text.u-text-1, .u-body .hx-5.u-text.u-text-7 { font-weight: 700; }
+.u-body .hx-4.u-text { font-size: 1.192rem; line-height: 1.2; }
+main.sc-main-wrap { display: block; }

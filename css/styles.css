@@ -17,7 +17,7 @@
   --chip-brand-fg: #6a4b00;
   --chip-pres-bg: #e3edfb;
   --chip-pres-fg: #1f3a6e;
-  --ok: #138a36;
+  --ok: #11772f;
   --radius: 8px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
   --shadow-lg: 0 10px 30px rgba(16, 24, 40, .12);
@@ -63,7 +63,7 @@ button { cursor: pointer; }
 .search input:focus { border-color: var(--navy); outline: none; box-shadow: 0 0 0 3px rgba(31, 58, 110, .15); }
 .search .icon { position: absolute; left: 14px; top: 12px; color: var(--ink-2); }
 .bar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.hdr-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; height: 44px; padding: 0 16px; color: var(--ink); white-space: nowrap; position: relative; font-weight: 600; }
+.hdr-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; height: 44px; padding: 0 16px; color: var(--ink); white-space: nowrap; position: relative; font-weight: 600; }
 .hdr-btn:hover { color: var(--navy); border-color: var(--navy); }
 .hdr-btn[aria-pressed="true"] { color: var(--red); border-color: var(--red); }
 .hdr-btn .badge {
@@ -173,12 +173,12 @@ button { cursor: pointer; }
 .card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; } /* toda la tarjeta clicable */
 /* Producto estrella, estilo "Más vendido" */
 .badge-best {
-  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 3px; background: #ff7733; color: #fff;
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 3px; background: #c2410c; color: #fff;
   font-size: 12px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; line-height: 1.3;
 }
 .card .badge-best { position: absolute; top: 14px; left: 14px; z-index: 2; box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
 .badge-best .fire-ico { flex: none; width: 11px; height: 14px; margin-top: -1px; }
-.card-rank { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #3483fa; }
+.card-rank { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #2968c8; }
 .card-star { border-color: #ffd2b8; }
 .card-star:hover { border-color: #ffb389; }
 .pd-star { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
@@ -329,7 +329,7 @@ button { cursor: pointer; }
   .container { padding: 0 14px; }
   .catalog-bar { gap: 8px; }
   .hdr-btn { padding: 0 12px; }
-  .hdr-btn .txt { display: none; }
+  .hdr-btn .txt { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .toolbar h1 { font-size: 20px; width: 100%; }
   .toolbar .sort { margin-left: 0; flex: 1; justify-content: flex-end; }
   .toolbar .sort .select { width: auto; flex: 1; max-width: 200px; }
