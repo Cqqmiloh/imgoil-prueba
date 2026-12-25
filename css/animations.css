@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Animaciones del sitio: puntos del carrusel principal, marcas y sectores
+   ========================================================================== */
+
+/* ---------- Puntos del carrusel principal: el activo se alarga y queda blanco ---------- */
+#carousel-0542 .u-carousel-indicators { gap: 8px; margin: 0; }
+#carousel-0542 .u-carousel-indicators li {
+  width: 10px !important; height: 10px !important; margin: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, .45) !important; border: 0; opacity: 1; cursor: pointer;
+  transition: width .35s ease, background-color .35s ease;
+}
+#carousel-0542 .u-carousel-indicators li:hover { background: rgba(255, 255, 255, .75) !important; }
+#carousel-0542 .u-carousel-indicators li.u-active { width: 30px !important; background: #fff !important; }
+
+/* ---------- Carrusel infinito de marcas ---------- */
+.slider-wrapper {
+  position: relative; overflow: hidden; width: 100%; margin-top: 30px; padding: 20px 0;
+  background: #fff; border-block: 1px solid #e8e8e8;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.slider-track {
+  display: flex; align-items: center; width: max-content;
+  animation: marquee 40s linear infinite; will-change: transform;
+}
+.slider-wrapper:hover .slider-track, .slider-wrapper:focus-within .slider-track { animation-play-state: paused; }
+.logo-item {
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  height: 90px; padding: 0 44px; border-right: 1px solid #ebebeb;
+}
+.logo-item img {
+  width: auto; height: 64px; max-width: 170px; object-fit: contain;
+  transition: transform .3s ease;
+}
+.logo-item:hover img { transform: scale(1.06); }
+
+/* ---------- Sectores: franja animada con tarjetas ---------- */
+.sectors {
+  position: relative; overflow: hidden; margin-top: 28px; padding: 8px 0 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.sectors-track {
+  display: flex; gap: 20px; width: max-content; margin: 0; padding: 0; list-style: none;
+  animation: marquee 48s linear infinite; will-change: transform;
+}
+.sectors:hover .sectors-track, .sectors:focus-within .sectors-track { animation-play-state: paused; }
+.sector {
+  flex: none; width: 320px; aspect-ratio: 640 / 410; overflow: hidden; border-radius: 16px;
+  background: #e9edf3; box-shadow: 0 8px 22px rgba(16, 24, 40, .12);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.sector img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.sector:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(16, 24, 40, .18); }
+.sector:hover img { transform: scale(1.07); }
+/* Aparición suave al entrar en pantalla */
+.js-lazybg .sectors { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js-lazybg .sectors.is-visible { opacity: 1; transform: none; }
+
+/* El recorrido es exactamente la mitad: el contenido está duplicado */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.sectors-track { animation-name: marquee-gap; }
+@keyframes marquee-gap { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 10px)); } }
+
+@media (max-width: 991px) {
+  .logo-item { height: 80px; padding: 0 30px; }
+  .logo-item img { height: 54px; }
+}
+@media (max-width: 767px) {
+  .logo-item { height: 64px; padding: 0 22px; }
+  .logo-item img { height: 42px; max-width: 120px; }
+  .slider-track { animation-duration: 30s; }
+  .sector { width: 240px; border-radius: 12px; }
+  .sectors-track { gap: 14px; animation-duration: 36s; }
+  @keyframes marquee-gap { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 7px)); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-track, .sectors-track { animation: none; flex-wrap: wrap; justify-content: center; width: 100%; }
+  .slider-track [aria-hidden="true"], .sectors-track [aria-hidden="true"] { display: none; }
+  .sectors { opacity: 1; transform: none; -webkit-mask-image: none; mask-image: none; }
+  .sector, .sector img, .logo-item img { transition: none; }
+}
+
+/* La sección de sectores ya no usa el carrusel antiguo: su alto se ajusta al contenido */
+[data-page="productos"] .u-section-3 .u-sheet-1 { min-height: 0 !important; padding-bottom: 56px; }

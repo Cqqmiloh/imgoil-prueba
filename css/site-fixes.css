@@ -1,0 +1,126 @@
+/* ==========================================================================
+   IMG OIL S.A.S. — Correcciones de rendimiento, UI/UX y responsive
+   Se carga después de los estilos del sitio (base.css + CSS de cada página).
+   ========================================================================== */
+
+/* ---------- 1. Carrusel del inicio: todas las diapositivas con la misma altura ---------- */
+#carousel-0542 { --hero-h: 520px; }
+#carousel-0542 .u-carousel-item > .u-sheet {
+  min-height: 0 !important;
+  height: var(--hero-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px 24px 56px; /* espacio inferior para los indicadores */
+}
+#carousel-0542 .u-carousel-item .u-text-1 {
+  margin: 0 !important;
+  width: auto !important;
+  max-width: 100%;
+  font-size: clamp(2rem, 5vw, 4.25rem) !important;
+  line-height: 1.08;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35);
+}
+#carousel-0542 .u-carousel-item .u-btn-1 { margin: 0 !important; }
+#carousel-0542 .u-carousel-item > .u-sheet > * { align-self: center !important; }
+#carousel-0542 .u-carousel-indicators { bottom: 14px; }
+#carousel-0542 .u-carousel-indicators li { width: 10px !important; height: 10px !important; }
+@media (max-width: 1199px) { #carousel-0542 { --hero-h: 460px; } }
+@media (max-width: 991px)  { #carousel-0542 { --hero-h: 400px; } }
+@media (max-width: 767px)  { #carousel-0542 { --hero-h: 360px; } }
+@media (max-width: 575px)  { #carousel-0542 { --hero-h: 320px; } #carousel-0542 .u-carousel-item > .u-sheet { gap: 26px; } }
+
+/* Fondos del carrusel en versión liviana para celular */
+@media (max-width: 767px) {
+  .u-section-1-1 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-aceites-industriales-800.avif') !important; }
+  .u-section-1-2 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-2-800.avif') !important; }
+  .u-section-1-3 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-3-800.avif') !important; }
+  .u-section-1-4 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-4-800.avif') !important; }
+  .u-section-1-5 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-5-800.avif') !important; }
+  .u-section-1-6 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-6-800.avif') !important; }
+  .u-section-1-7 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-7-800.avif') !important; }
+  [data-page="nosotros"] .u-section-1 { background-image: linear-gradient(0deg, rgba(0,0,0,.3), rgba(0,0,0,.3)), url('../img/hero-nosotros-800.avif') !important; }
+  [data-page="productos"] .u-section-1 { background-image: linear-gradient(0deg, rgba(0,0,0,.4), rgba(0,0,0,.4)), url('../img/hero-productos-800.avif') !important; }
+  [data-page="nosotros"] .u-section-4 .u-image-1 { background-image: url('../img/bodega-marcas-img-oil-800.avif') !important; }
+}
+
+/* ---------- 2. Lazy load de imágenes de fondo (todo menos el hero) ----------
+   Mientras la sección no está cerca de la pantalla no se descarga su fondo;
+   se muestra un tono neutro para que el texto blanco siga siendo legible. */
+.js-lazybg [data-page="index"] .u-section-5 .u-image-1:not(.bg-in),
+.js-lazybg [data-page="nosotros"] .u-section-2 .u-image-1:not(.bg-in),
+.js-lazybg [data-page="nosotros"] .u-section-3:not(.bg-in),
+.js-lazybg [data-page="nosotros"] .u-section-4 .u-image-1:not(.bg-in),
+.js-lazybg [data-page="nosotros"] .u-section-4 .u-image-2:not(.bg-in),
+.js-lazybg [data-page="productos"] .u-section-2 .u-image:not(.bg-in),
+.js-lazybg [data-page="productos"] .u-section-3 .u-image:not(.bg-in) {
+  background-image: none !important;
+  background-color: #3a4352;
+}
+.bg-in { animation: bgFade .4s ease; }
+@keyframes bgFade { from { opacity: .6; } to { opacity: 1; } }
+
+/* ---------- 3. Contraste y legibilidad ---------- */
+/* Tracking amplio solo en etiquetas cortas; en textos de varias palabras se reduce */
+[data-page="index"] .u-section-2 .u-text-1 { letter-spacing: .04em; }
+[data-page="index"] .u-section-3 .u-text-1,
+[data-page="index"] .u-section-3 .u-text-3,
+[data-page="index"] .u-section-3 .u-text-5,
+[data-page="index"] .u-section-3 .u-text-7 { letter-spacing: .05em; }
+/* Textos claros sobre fotografías: sombra para asegurar lectura */
+[data-page="productos"] .u-section-2 .u-text-palette-1-light-3 { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.6); }
+[data-page="productos"] .u-section-2 .u-image { background-color: #3a4352; }
+
+/* Foco visible para navegación con teclado */
+a.u-button-style:focus-visible, .u-nav-link:focus-visible, .u-btn:focus-visible {
+  outline: 3px solid #7aa7ff !important; outline-offset: 3px;
+}
+
+/* ---------- 6. Responsive: tablet y celular ---------- */
+@media (max-width: 767px) {
+  /* Objetivos táctiles cómodos */
+  .u-btn { min-height: 44px; display: inline-flex !important; align-items: center; justify-content: center; }
+}
+
+/* ---------- 8. Nosotros: títulos que se salían de la pantalla en celular ---------- */
+@media (max-width: 767px) {
+  [data-page="nosotros"] .u-section-1 .u-text-1,
+  [data-page="nosotros"] .u-section-2 .u-text-1 {
+    width: auto !important; max-width: 100%;
+    margin-left: 0 !important; margin-right: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  [data-page="nosotros"] .u-section-1 .u-text-1 { font-size: clamp(2.25rem, 11vw, 3.5rem) !important; text-align: center; margin-left: auto !important; margin-right: auto !important; }
+  [data-page="nosotros"] .u-section-1 .u-text-2 { margin-left: 0 !important; margin-right: 0 !important; text-align: center; }
+}
+
+/* ---------- 9. Nosotros: etiquetas de cifras como h4 (jerarquía correcta) con el mismo aspecto de antes ---------- */
+[data-page="nosotros"] .stat-label { font-family: Ubuntu, sans-serif; font-size: 18px; font-weight: 400; line-height: 1.2; margin: 21px 0 0; text-transform: uppercase; }
+
+/* ---------- 10. Escala tipográfica unificada (Ubuntu para títulos, Open Sans para texto) ---------- */
+body:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) { font-family: "Open Sans", "Segoe UI", system-ui, sans-serif; }
+:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) :is(h1, h2, h3, h4, h5, h6) { font-family: Ubuntu, "Open Sans", sans-serif !important; letter-spacing: normal; line-height: 1.2; }
+:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) :is(p, li) { font-family: "Open Sans", "Segoe UI", system-ui, sans-serif; font-size: clamp(1rem, .96rem + .2vw, 1.0625rem) !important; line-height: 1.65; }
+/* Títulos de página (hero) */
+[data-page="nosotros"] .u-section-1 .u-text-1,
+[data-page="productos"] .u-section-1 .u-text-1,
+[data-page="terminos"] .u-section-1 h6 { font-size: clamp(2rem, 1.5rem + 2.6vw, 3.5rem) !important; font-weight: 700 !important; }
+[data-page="nosotros"] .u-section-1 .u-text-2 { font-size: clamp(1rem, .9rem + .5vw, 1.25rem) !important; }
+/* Títulos de sección */
+:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) h2:not(.u-carousel-item h2),
+[data-page="productos"] .u-section-2 h1,
+[data-page="index"] .u-section-2 .u-text-1 { font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem) !important; }
+[data-page="nosotros"] .u-section-5 h2, [data-page="nosotros"] section h2.u-text-2 { font-size: clamp(1.375rem, 1.2rem + .8vw, 1.875rem) !important; }
+/* Subtítulos y tarjetas */
+:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) :is(h4, h5) { font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem) !important; }
+[data-page="nosotros"] section h3 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem) !important; }
+[data-page="productos"] .u-section-2 p.u-text { font-size: clamp(1rem, .95rem + .3vw, 1.125rem) !important; }
+/* Botones del sitio: mismo tamaño en todas las páginas */
+:is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) a.u-btn, :is([data-page=index],[data-page=nosotros],[data-page=productos],[data-page=terminos]) section:not(.sc-cta-band) .u-btn-submit { font-size: .875rem !important; letter-spacing: .06em; }
+
+/* Bodega con marcas: mostrar el lado izquierdo (tambor IMG OIL) en el marco cuadrado */
+[data-page="nosotros"] .u-section-4 .u-image-1 { background-position: 0% 50% !important; }
